@@ -87,32 +87,20 @@ VideoChannelHandler::VideoChannelHandler(uint8_t channelId)
       gst_element_factory_make("capsfilter", "capsfilter_pre");
   g_object_set(capsfilter_pre, "caps", rawcaps, NULL);
 
-  auto shmsrc = gst_element_factory_make("shmsrc", "shmsrc");
-  g_object_set(G_OBJECT(shmsrc), "socket-path", "/tmp/aacs_mixer", NULL);
-  g_object_set(G_OBJECT(shmsrc), "is-live", TRUE, NULL);
-  g_object_set(G_OBJECT(shmsrc), "do-timestamp", TRUE, NULL);
+  auto shmsrc = gst_element_factory_make("videotestsrc", "shmsrc");
+g_object_set(G_OBJECT(shmsrc), "is-live", TRUE, NULL);
   auto queue_snowmix = gst_element_factory_make("queue", "queue_snowmix");
-  g_object_set(G_OBJECT(queue_snowmix), "leaky", 2, NULL);
+g_object_set(G_OBJECT(queue_snowmix), "leaky", 2, NULL);
   g_object_set(G_OBJECT(queue_snowmix), "max-size-buffers", 2, NULL);
-  auto snowmixcaps =
-      gst_caps_new_simple("video/x-raw", "width", G_TYPE_INT, 800, "height",
-                          G_TYPE_INT, 480, "framerate", GST_TYPE_FRACTION, 30,
-                          1, "format", G_TYPE_STRING, "BGRA", NULL);
+auto snowmixcaps =
+    gst_caps_new_simple("video/x-raw", "width", G_TYPE_INT, 800, "height",
+                        G_TYPE_INT, 480, "framerate", GST_TYPE_FRACTION, 30,
+                        1, "format", G_TYPE_STRING, "BGRA", NULL);
   auto capsfilter_snowmix =
-      gst_element_factory_make("capsfilter", "capsfilter_snowmix");
+    gst_element_factory_make("capsfilter", "capsfilter_snowmix");
   g_object_set(capsfilter_snowmix, "caps", snowmixcaps, NULL);
-
-  gst_bin_add_many(GST_BIN(pipeline), shmsrc, queue_snowmix, capsfilter_snowmix,
-                   videoconvert, videoscale, videorate, capsfilter_pre, queue,
-                   x264enc, capsfilter_h264, app_sink, NULL);
-
-  GSTCHECK(gst_element_link_many(shmsrc, queue_snowmix, capsfilter_snowmix,
-                                 videoconvert, videoscale, videorate,
-                                 capsfilter_pre, queue, x264enc,
-                                 capsfilter_h264, app_sink, NULL));
-  gst_caps_unref(h264caps);
+gst_caps_unref(h264caps);
   gst_caps_unref(rawcaps);
-  gst_caps_unref(snowmixcaps);
 
   auto bus = gst_element_get_bus(pipeline);
   gst_bus_add_signal_watch(bus);

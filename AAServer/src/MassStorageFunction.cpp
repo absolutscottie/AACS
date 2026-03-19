@@ -13,12 +13,13 @@ MassStorageFunction::MassStorageFunction(const Gadget &gadget,
                                          const string &lun) {
   usbg_function *function;
   struct usbg_f_ms_lun_attrs f_ms_luns_array[] = {{
-      .id = -1, /* allows to place in any position */
+      .id = 0, /* allows to place in any position */
       .cdrom = 1,
       .ro = 0,
       .nofua = 0,
       .removable = 1,
       .file = lun.c_str(),
+      .inquiry_string = "",
   }};
 
   struct usbg_f_ms_lun_attrs *f_ms_luns[] = {

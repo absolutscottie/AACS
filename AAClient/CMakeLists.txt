@@ -13,6 +13,7 @@ pkg_check_modules (gst REQUIRED IMPORTED_TARGET gstreamer-base-1.0)
 include_directories(${CMAKE_CURRENT_BINARY_DIR})
 include_directories(${libusb_INCLUDE_DIR} include)
 include_directories(${gst_INCLUDE_DIRS})
+include_directories(${CMAKE_SOURCE_DIR}/external/backward-cpp)
 
 include(${CMAKE_CURRENT_SOURCE_DIR}/../proto/CMakeLists.txt)
 
